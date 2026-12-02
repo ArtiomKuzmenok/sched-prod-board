@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>sched-prod · incidents</title>
-    <meta name="build" content="f9caf3ed1beb" />
+    <meta name="build" content="06e93a776246" />
     <link rel="stylesheet" href="style.css" />
     <script type="module" src="app.js"></script>
   </head>
@@ -16,9 +16,10 @@
     <main data-testid="board">
       <p data-testid="loader" class="loader" role="status">Loading incidents…</p>
       <p data-testid="empty" class="empty" hidden>No incidents tonight.</p>
+      <div class="newslot"><button type="button" data-testid="new-bar" class="newbar" hidden>0 new</button></div>
       <p id="status" class="error" role="alert"></p>
       <ul data-testid="incident-list" class="list"></ul>
     </main>
-    <footer>sched-prod incident board · build <span data-testid="build-sha">f9caf3ed1beb</span></footer>
+    <footer>sched-prod incident board · build <span data-testid="build-sha">06e93a776246</span></footer>
   </body>
 </html>

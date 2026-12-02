@@ -15,3 +15,5 @@ footer { color: #777; font-size: 13px; }
 .loader, .empty { padding: 12px; color: #666; }
 .error { color: #b00020; padding: 0 12px; }
 [hidden] { display: none !important; }
+.newslot { max-width: 960px; min-height: 40px; display: flex; align-items: center; }
+.newbar { width: 100%; min-height: 32px; border: 1px solid #0a58ca; background: #e7f0ff; color: #0a58ca; font-weight: 600; cursor: pointer; }
