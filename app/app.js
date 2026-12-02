@@ -6,7 +6,10 @@ const empty = document.querySelector('[data-testid="empty"]');
 const status = document.getElementById('status');
 
 const REFRESH_MS = 2000;
-const known = new Map(); // id -> incident (merged across polls)
+const known = new Map(); // shown incidents: id -> incident
+const pending = new Map(); // arrived since the list was last brought up to date
+const bar = document.querySelector('[data-testid="new-bar"]');
+let loaded = false;
 const acked = new Set();
 const rows = new Map(); // id -> <li>
 
@@ -77,13 +80,31 @@ function render() {
   empty.hidden = sorted.length > 0;
 }
 
+function updateBar() {
+  bar.hidden = pending.size === 0;
+  bar.textContent = `${pending.size} new`;
+}
+
+bar.addEventListener('click', () => {
+  for (const [id, i] of pending) known.set(id, i);
+  pending.clear();
+  render();
+  updateBar();
+});
+
 async function tick() {
   try {
     const page = await fetchIncidents();
-    for (const i of page.incidents || []) known.set(i.id, i);
+    for (const i of page.incidents || []) {
+      if (known.has(i.id)) continue; // a shown row never changes under the pointer
+      if (!loaded) known.set(i.id, i);
+      else pending.set(i.id, i);
+    }
+    loaded = true;
     loader.hidden = true;
     status.textContent = '';
     render();
+    updateBar();
   } catch (e) {
     status.textContent = String(e.message || e);
   }

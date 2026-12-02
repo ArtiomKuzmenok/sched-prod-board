@@ -2,7 +2,7 @@
 id: SCHED-4511
 title: Live list with Ack per row
 status: ready
-plan: R1, R2
+plan: R1 (changed: held behind a "N new" bar), R2
 ---
 
 On-call needs to see new incidents the moment they come in and take one with a click.
